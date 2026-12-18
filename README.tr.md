@@ -1,49 +1,68 @@
-# Trader Defteri & Defter Terminal
+# Trader Defteri, Defter Botu ve Defter Terminal
 
 [English](README.md) · **Türkçe**
 
-**İşlemlerini kaydet, performansını değerlendir, piyasayı tek çalışma alanından izle.**
+**İşlemlerini kaydet, alarmlarını Telegram'da al, piyasayı tek hesaptan izle.**
 
-Trader Defteri, işlem günlüğü ile risk ve disiplin takibini bir araya getirir.
-Defter Terminal; grafik, izleme listesi, haber ve raporları düzenlenebilir bir
-piyasa ekranında toplar. İki ürün birlikte kullanılabilir; işlem günlüğü bağımsız çalışır.
+Trader Defteri; web, Android ve iOS'ta çalışan, risk ve disiplin takibi olan bir işlem günlüğüdür.
+Defter botu aynı hesaba bağlı bir Telegram asistanıdır: TradingView alarmlarını iletir,
+hedef özetlerini gönderir ve onayladığın işlemi deftere kaydeder. Defter Terminal; grafik,
+izleme listesi, ekonomik takvim, Backtest Lab ve Portföy Lab'ı düzenlenebilir tek bir
+piyasa çalışma alanında toplar. İşlem günlüğü terminalden bağımsız çalışır.
 
 | Bağlantı | Kullanım |
 | --- | --- |
 | [Trader Defteri — canlı uygulama](https://app.mehmetfatihdogan.com.tr/) | Web uygulaması; hesapla giriş |
 | [Defter Terminal — canlı uygulama](https://terminal.mehmetfatihdogan.com.tr/) | Piyasa çalışma alanı; yetkili hesapla giriş |
 | [Tanıtım sitesi](https://defter.mehmetfatihdogan.com.tr/) | Ürün özellikleri, ekranlar ve sık sorulan sorular |
-| [Terminal ekran görüntüleri](https://defter.mehmetfatihdogan.com.tr/defter-terminal.html) | Örnek verilerle masaüstü, mobil ve Backtest Lab ekranları |
+| [Defter botu](https://defter.mehmetfatihdogan.com.tr/telegram-botu.html) | Ekranlar, kurulum adımları ve gizlilik ayrıntıları |
+| [Terminal ekran görüntüleri](https://defter.mehmetfatihdogan.com.tr/defter-terminal.html) | Örnek verilerle masaüstü, mobil, Backtest Lab ve Portföy Lab ekranları |
 
 ## Trader Defteri
 
-![Trader Defteri: performans özeti, açık pozisyonlar ve işlem istatistikleri](assets/trader-defteri.jpg)
+![Trader Defteri: masaüstünde ve iPhone'da performans özeti, açık pozisyonlar ve aylık hedef](assets/trader-defteri.webp)
 
-- **İşlem günlüğü:** giriş/çıkış, yön, miktar, komisyon ve işlem notları; açık ve kapalı pozisyon takibi.
-- **Performans analizi:** toplam ve dönemsel kâr/zarar, kazanma oranı, kümülatif sonuçlar ve grafikler.
-- **Disiplin:** işlem kuralları, rutinler, günlük notlar, hedefler ve haftalık değerlendirme.
-- **Risk ve finans araçları:** pozisyon/risk hesapları, cüzdan ve veri/rapor iş akışları.
+- **İşlem günlüğü:** giriş/çıkış, yön, miktar, komisyon ve işlem notları; takvimden gün seçme; açık ve kapalı pozisyon takibi.
+- **Toplu ekleme:** Excel, CSV veya PDF ekstresini içe aktarma, önizlemede kayıtları düzeltme ve son aktarımı geri alma.
+- **Performans analizi:** kazanma oranı, kâr faktörü, düşüş, dönem filtreleri; yön, ay ve haftanın günü dağılımları.
+- **Disiplin:** plan dışı işaretlemeli işlem kuralları, disiplin puanlı günlük notlar ve haftalık değerlendirme.
+- **Hedef ve risk:** USD, TL veya gram altın cinsinden aylık hedefler; pozisyon büyüklüğü ve risk/ödül hesabı.
+- **Cüzdan ve ödemeler:** nakit, banka, birikim, borç ve alacaklar; gelir-gider dağılımı; ödeme takvimi.
+- **Rapor ve yedek:** A4 performans raporu ve kayıtların tek dosyayla yedeği.
+- **Hesap güvenliği:** iki adımlı doğrulama, uygulama içinden hesap silme, açık ve koyu tema.
 - **Web ve mobil:** tarayıcı arayüzü ile Flutter tabanlı Android/iOS uygulaması; aynı hesap üzerinden veri eşitleme.
+
+## Defter botu
+
+<p>
+  <img src="assets/bot-alarm.webp" alt="Defter botu: sembol, zaman aralığı ve fiyatla TradingView alarmı" width="260">
+  <img src="assets/bot-ozet.webp" alt="Defter botu: hedef ve haftalık işlem özeti" width="260">
+  <img src="assets/bot-yapay-zeka.webp" alt="Defter botu: kendi notlarına dayanan grafik yorumu" width="260">
+</p>
+
+- **TradingView alarmları:** kişisel webhook adresin üzerinden alarmlar sembol, zaman aralığı ve fiyatla Telegram'a düşer; bir sembolü geçici olarak susturabilirsin.
+- **Hedef ve işlem özetleri:** aylık hedefi, haftalık veya aylık sonucu sor; hafta sonu pozisyon ve seans açılışı hatırlatmaları al; sessiz saatler ayarlanır.
+- **Onaylı kayıt:** işlemi tek mesajla yaz, taslağı sohbette kontrol et; onayladığında deftere, telefona ve web'e kaydedilir, onaylamadan hiçbir şey yazılmaz.
+- **Notlarını okuyan yorum:** grafik fotoğrafı gönder, kendi notlarına dayanan yorum iste; yapay zekâ kısmı kendi OpenRouter hesabınla çalışır.
+- **Hatırlatmalar:** `/hatirlat 18:30 stopu kontrol et` gibi hatırlatmalar ve bekleyenlerin listesi.
+- **Gizlilik:** bot yalnız bağlı hesabının kayıtlarını okur; sohbet bağlamı 24 saat, alarmlar 30 gün saklanır, grafik fotoğrafları bellekte işlenir ve saklanmaz.
+
+Bot, Trader Defteri hesabının parçasıdır; ürün emir iletmez ve al-sat önerisi vermez.
 
 ## Defter Terminal
 
-![Defter Terminal: izleme listesi, grafik, TradeJournal pozisyonları, işlem performansı, ekonomik takvim ve piyasa analizi](assets/defter-terminal.jpg)
+![Defter Terminal: masaüstünde izleme listesi, grafik, defter pozisyonları, işlem performansı, haberler ve ekonomik takvim; iPhone'da alarm akışı](assets/defter-terminal.webp)
 
-- **Özelleştirilebilir düzen:** yeniden konumlandırılabilen kartlar ve çalışma alanı profilleri.
-- **Piyasa takibi:** çoklu TradingView grafikleri, sembol izleme listeleri ve fiyat kaynakları.
-- **Alarm, haber ve raporlar:** kaynaklarıyla okunabilen içerikler ve ayrı paneller.
-- **Defter özeti:** işlem performansı, açık pozisyon ve disiplin bilgilerini salt okunur gösterme.
-- **Backtest Lab:** Pine tabanlı stratejileri geçmiş mumlarda komisyon ve kayma ayarlarıyla test etme, al-tut ile karşılaştırma; aylık getiri, işlemler ve walk-forward sonuçlarını inceleme. Araştırma sunucuda çalışır, strateji kodu dış servise gönderilmez.
-- **Mobil web düzeni:** küçük ekranda grafik, liste ve içerik panellerine sekmelerle erişim.
+- **Özelleştirilebilir düzen:** yeniden konumlandırılabilen kartlar, kaydedilen çalışma alanı düzeni; turuncu ve mavi tema.
+- **Piyasa takibi:** TradingView grafikleri, sembol izleme listeleri, haberler ve ekonomik takvim.
+- **Alarm akışı:** TradingView alarmları akışa düşer; alarmdan açılan işlemin sonucu yanında görünür.
+- **Defter panelleri:** işlem performansı, açık pozisyon ve disiplin bilgilerini salt okunur gösterme.
+- **Mobil web düzeni:** küçük ekranda grafik, alarm ve defter panellerine sekmelerle erişim.
+- **Backtest Lab:** Pine ile yazdığın ya da görsel editörde kurduğun stratejiyi geçmiş mumlarda komisyon ve kayma ayarlarıyla test et; işlemleri mum mum tekrar oynat, en iyi ayarı ara ve stratejinin görmediği dönemde sına, sermaye eğrisi ve düşüşü al-tut ile karşılaştır. Araştırma sunucuda çalışır, strateji kodu dış servise gönderilmez, ayrı erişim gerektirir. Geçmiş sonuçlar gelecekteki getiriyi garanti etmez.
+- **Portföy Lab:** sanal sermayeyi varlıklara elle dağıt ve fiyat şokları altında senaryoları karşılaştır; cüzdandaki gerçek kayıtlar değişmez.
 
-![Defter Terminal Backtest Lab: strateji sonucu, al-tut ile karşılaştırmalı öz sermaye eğrisi ve dönem metrikleri](assets/backtest-lab.webp)
-
-<details>
-<summary>Trader Defteri mobil görünümü</summary>
-
-<img src="assets/mobil.png" alt="Trader Defteri mobil özet ekranı" width="360">
-
-</details>
+![Defter Terminal Backtest Lab: strateji sonucu, al-tut ile karşılaştırmalı sermaye eğrisi ve dönem metrikleri](assets/backtest-lab.webp)
+![Defter Terminal Portföy Lab: senaryo, varlık dağıtımı ve dağılım haritası](assets/portfoy-lab.webp)
 
 Ekran görüntüleri ürünlerin kendi arayüzlerinden, kurgusal demo verileriyle hazırlanmıştır.
 
@@ -55,7 +74,8 @@ Ekran görüntüleri ürünlerin kendi arayüzlerinden, kurgusal demo verileriyl
 | Trader Defteri API | Node.js, Express; hesap, işlem kayıtları ve eşitleme uçları |
 | Kalıcı veri | PostgreSQL; kullanıcı ve işlem kayıtları |
 | Mobil | Flutter, Dart; yerel SQLite ve API eşitlemesi |
-| Terminal | Next.js, React, TypeScript; düzenlenebilir kartlar ve sunucu tarafı veri köprüleri |
+| Telegram botu | Defter API'sinde Telegram webhook'u; TradingView alarm webhook'ları; isteğe bağlı yapay zekâ için kullanıcının kendi OpenRouter hesabı |
+| Terminal | Next.js, React, TypeScript; düzenlenebilir kartlar, Backtest Lab ve Portföy Lab, sunucu tarafı veri köprüleri |
 | Piyasa görünümü | TradingView, fiyat sağlayıcıları, haber/rapor akışları |
 | Dağıtım | Docker, ters proxy ve HTTPS; ayrı uygulama servisleri |
 
@@ -67,19 +87,23 @@ flowchart LR
     Mobile[Flutter mobil] --> Local[(Yerel SQLite)]
     Mobile --> API
     API --> DB[(PostgreSQL)]
+    TV[TradingView alarmları] -->|Webhook| API
+    API <--> Bot[Telegram sohbeti]
+    API -.->|Kullanıcının kendi anahtarı| AI[OpenRouter]
     Terminal[Defter Terminal / Next.js] -->|Salt okunur özet| API
     Terminal --> Market[Piyasa fiyat ve grafik kaynakları]
     Terminal --> Reports[Alarm, haber ve rapor kaynakları]
 ```
 
-İşlem günlüğü ile piyasa terminali ayrı servislerdir. Terminal defterin özetlerini
+İşlem günlüğü, bot ve terminal aynı hesabı kullanır ama ayrı servisler olarak çalışır.
+Bot işlemi veya notu yalnız onayından sonra yazar. Terminal defterin özetlerini
 okur; defter kayıtlarını değiştirmez. Piyasa verisi, kişisel işlem kayıtlarından
 ayrı tutulur. Mobil uygulama terminalin çalışmasına bağlı değildir.
 
 ## Geliştirici
 
 **Mehmet Fatih Doğan** — ürün tasarımı, web/mobil geliştirme, API ve veri modeli,
-entegrasyonlar, otomatik kontroller ve dağıtım.
+Telegram ve TradingView entegrasyonları, backtest motoru, otomatik kontroller ve dağıtım.
 
 [Portfolyo ve iletişim](https://mehmetfatihdogan.com.tr/) · [GitHub](https://github.com/fatihdogann)
 

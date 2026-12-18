@@ -1,51 +1,70 @@
-# Trader Defteri & Defter Terminal
+# Trader Defteri, Defter Bot & Defter Terminal
 
 **English** · [Türkçe](README.tr.md)
 
-**Log your trades, review your performance and follow the market in one workspace.**
+**Log your trades, get alerts in Telegram and follow the market in one account.**
 
-Trader Defteri combines a trading journal with risk and discipline tracking.
-Defter Terminal brings charts, watchlists, sourced news and reports into a
-customizable market workspace. The journal works independently of the terminal.
+Trader Defteri is a trading journal with risk and discipline tracking, on web, Android and iOS.
+Defter Bot is a Telegram assistant connected to the same account: it forwards TradingView
+alerts, sends goal summaries and saves trades you confirm. Defter Terminal brings charts,
+watchlists, the economic calendar, a Backtest Lab and a Portfolio Lab into one customizable
+market workspace. The journal works independently of the terminal.
 
 | Link | Access |
 | --- | --- |
 | [Trader Defteri — live app](https://app.mehmetfatihdogan.com.tr/) | Web journal; account required |
 | [Defter Terminal — live app](https://terminal.mehmetfatihdogan.com.tr/) | Market workspace; authorized account required |
 | [Product website](https://defter.mehmetfatihdogan.com.tr/) | Features, screenshots and FAQs |
-| [Terminal screenshots](https://defter.mehmetfatihdogan.com.tr/defter-terminal.html) | Desktop, mobile and Backtest Lab screens with sample data |
+| [Defter Bot](https://defter.mehmetfatihdogan.com.tr/telegram-botu.html) | Screens, setup steps and privacy details |
+| [Terminal screenshots](https://defter.mehmetfatihdogan.com.tr/defter-terminal.html) | Desktop, mobile, Backtest Lab and Portfolio Lab screens with sample data |
 
 ## Trader Defteri
 
-![Trader Defteri: performance overview, open positions and trade statistics](assets/trader-defteri.jpg)
+![Trader Defteri: performance overview, open positions and monthly goal on desktop and iPhone](assets/trader-defteri.webp)
 
-- **Trade journal:** entries, exits, direction, quantity, fees and notes; open and closed positions.
-- **Performance analysis:** total and period profit/loss, win rate, cumulative results and charts.
-- **Discipline:** trading rules, routines, daily notes, goals and weekly reviews.
-- **Risk and finance tools:** position/risk calculations, wallet and data/report workflows.
+- **Trade journal:** entry, exit, direction, quantity, fees and notes; pick a day from the calendar; open and closed positions.
+- **Bulk import:** bring in Excel, CSV or PDF statements, fix records in a preview and undo the last import.
+- **Performance analysis:** win rate, profit factor, drawdown, period filters and charts by direction, month and weekday.
+- **Discipline:** trading rules with off-plan marking, daily notes with a discipline score and weekly reviews.
+- **Goals and risk:** monthly goals in USD, TL or gold grams; position size and risk/reward calculator.
+- **Wallet and payments:** cash, bank, savings, debts and receivables, income and expense breakdown, a payment calendar.
+- **Reports and backup:** A4 performance report and a single-file backup of your records.
+- **Account security:** two-step verification, in-app account deletion, light and dark themes.
 - **Web and mobile:** browser interface and Flutter clients for Android/iOS, synchronized through the same account.
+
+## Defter Bot
+
+<p>
+  <img src="assets/bot-alarm.webp" alt="Defter Bot: a TradingView alert with symbol, interval and price" width="260">
+  <img src="assets/bot-ozet.webp" alt="Defter Bot: goal and weekly trade summary" width="260">
+  <img src="assets/bot-yapay-zeka.webp" alt="Defter Bot: a chart comment based on your own notes" width="260">
+</p>
+
+- **TradingView alerts:** alerts arrive in Telegram through your personal webhook address, with symbol, interval and price; you can mute a symbol temporarily.
+- **Goal and trade summaries:** ask for the monthly goal, the weekly or monthly result, and get weekend position and session-open reminders; quiet hours are configurable.
+- **Confirmed entries:** write a trade in one message, review the draft in the chat and it is saved to your journal, phone and web only after you confirm.
+- **Notes-aware comments:** send a chart photo and ask for a comment based on your own notes; the AI part uses your own OpenRouter account.
+- **Reminders:** `/hatirlat 18:30 check the stop` style reminders and a list of pending ones.
+- **Privacy:** the bot reads only the linked account's records, chat context is kept for 24 hours, alerts for 30 days and chart photos are processed in memory without being stored.
+
+The bot is part of the Trader Defteri account; the product does not place orders and does not give buy or sell advice.
 
 ## Defter Terminal
 
-![Defter Terminal: watchlist, chart, journal positions, performance, economic calendar and market analysis](assets/defter-terminal.jpg)
+![Defter Terminal: watchlist, chart, journal positions, trade performance, news and economic calendar on desktop, with the alert feed on iPhone](assets/defter-terminal.webp)
 
-- **Customizable layout:** movable cards and workspace profiles.
-- **Market monitoring:** multiple TradingView charts, symbol watchlists and price sources.
-- **Alerts, news and reports:** separate panels with source links.
-- **Journal summary:** read-only performance, open positions and discipline information.
-- **Backtest Lab:** test Pine-based strategies on historical bars with commission and slippage settings, compare against buy-and-hold, and review monthly returns, trades and walk-forward results; research runs on the server, and strategy code is not sent to an external service.
-- **Mobile web layout:** tab-based access to charts, watchlists and content panels.
+- **Customizable layout:** movable cards and saved workspace layouts; orange and blue themes.
+- **Market monitoring:** TradingView charts, symbol watchlists, news and the economic calendar.
+- **Alert feed:** TradingView alerts land in the feed, and the result of a trade opened from an alert is shown next to it.
+- **Journal panels:** performance, open positions and discipline information, read-only.
+- **Mobile web layout:** tabs for chart, alerts and journal panels on small screens.
+- **Backtest Lab:** test a strategy written in Pine or built in the visual editor on historical bars, with commission and slippage settings; replay trades candle by candle, search for the best setting and check it on a period the strategy has not seen, and compare the equity curve and drawdown with buy-and-hold. Research runs on the server, strategy code is not sent to an external service, and it needs separate access. Past results do not guarantee future returns.
+- **Portfolio Lab:** allocate virtual capital to assets by hand and compare scenarios under price shocks; real wallet records stay unchanged.
 
-![Defter Terminal Backtest Lab: strategy result, equity curve compared with buy-and-hold, and period metrics (Turkish interface)](assets/backtest-lab.webp)
+![Defter Terminal Backtest Lab: strategy result, equity curve compared with buy-and-hold and period metrics (Turkish interface)](assets/backtest-lab.webp)
+![Defter Terminal Portfolio Lab: scenario, asset allocation and distribution map (Turkish interface)](assets/portfoy-lab.webp)
 
-<details>
-<summary>Trader Defteri mobile view</summary>
-
-<img src="assets/mobil.png" alt="Trader Defteri mobile overview" width="360">
-
-</details>
-
-Screenshots show the products' interfaces with fictitious demo data.
+Screenshots show the products' interfaces with fictitious demo data; the interface language is Turkish.
 
 ## Technology
 
@@ -55,7 +74,8 @@ Screenshots show the products' interfaces with fictitious demo data.
 | Journal API | Node.js, Express; accounts, trade records and sync endpoints |
 | Persistent data | PostgreSQL; user and trade records |
 | Mobile | Flutter, Dart; local SQLite and API synchronization |
-| Terminal | Next.js, React, TypeScript; configurable cards and server-side data bridges |
+| Telegram bot | Telegram webhook on the journal API; TradingView alert webhooks; optional AI through the user's own OpenRouter account |
+| Terminal | Next.js, React, TypeScript; configurable cards, Backtest Lab and Portfolio Lab, server-side data bridges |
 | Market view | TradingView, price providers and news/report feeds |
 | Deployment | Docker, reverse proxy and HTTPS; separate application services |
 
@@ -67,19 +87,23 @@ flowchart LR
     Mobile[Flutter mobile] --> Local[(Local SQLite)]
     Mobile --> API
     API --> DB[(PostgreSQL)]
+    TV[TradingView alerts] -->|Webhook| API
+    API <--> Bot[Telegram chat]
+    API -.->|User's own key| AI[OpenRouter]
     Terminal[Defter Terminal / Next.js] -->|Read-only summary| API
     Terminal --> Market[Market prices and chart sources]
     Terminal --> Reports[Alert, news and report sources]
 ```
 
-The journal and terminal run as separate services. The terminal reads journal
-summaries without modifying journal records. Market data is kept separate from
+The journal, bot and terminal share one account but run as separate services. The
+bot writes a trade or note only after you confirm it. The terminal reads journal
+summaries without modifying journal records, and market data is kept separate from
 personal trade records. The mobile journal does not depend on the terminal.
 
 ## Developer
 
 **Mehmet Fatih Doğan** — product design, web/mobile development, API and data modeling,
-integrations, automated checks and deployment.
+Telegram and TradingView integrations, backtesting engine, automated checks and deployment.
 
 [Portfolio & contact](https://mehmetfatihdogan.com.tr/en/) · [GitHub](https://github.com/fatihdogann)
 
