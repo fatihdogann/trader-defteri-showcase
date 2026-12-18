@@ -75,7 +75,8 @@ Ekran görüntüleri ürünlerin kendi arayüzlerinden, kurgusal demo verileriyl
 | Kalıcı veri | PostgreSQL; kullanıcı ve işlem kayıtları |
 | Mobil | Flutter, Dart; yerel SQLite ve API eşitlemesi |
 | Telegram botu | Defter API'sinde Telegram webhook'u; TradingView alarm webhook'ları; isteğe bağlı yapay zekâ için kullanıcının kendi OpenRouter hesabı |
-| Terminal | Next.js, React, TypeScript; düzenlenebilir kartlar, Backtest Lab ve Portföy Lab, sunucu tarafı veri köprüleri |
+| Terminal | Next.js, React, TypeScript; düzenlenebilir kartlar, React Flow ile görsel strateji editörü, sunucu tarafı veri köprüleri; girişi defter üzerinden devralır |
+| Backtest worker | Ağ erişimi olmayan, ayrı ve yalıtılmış konteyner; iş kuyruğu ve yerel veri kümeleriyle beslenir |
 | Piyasa görünümü | TradingView, fiyat sağlayıcıları, haber/rapor akışları |
 | Dağıtım | Docker, ters proxy ve HTTPS; ayrı uygulama servisleri |
 
@@ -90,15 +91,20 @@ flowchart LR
     TV[TradingView alarmları] -->|Webhook| API
     API <--> Bot[Telegram sohbeti]
     API -.->|Kullanıcının kendi anahtarı| AI[OpenRouter]
-    Terminal[Defter Terminal / Next.js] -->|Salt okunur özet| API
+    Terminal[Defter Terminal / Next.js] -->|Giriş devri, salt okunur özet ve alarmlar| API
     Terminal --> Market[Piyasa fiyat ve grafik kaynakları]
-    Terminal --> Reports[Alarm, haber ve rapor kaynakları]
+    Terminal --> Reports[Haber ve rapor kaynakları]
+    Terminal --> Queue[(İş kuyruğu ve veri kümeleri)]
+    Queue --> Worker[Yalıtılmış backtest worker]
 ```
 
-İşlem günlüğü, bot ve terminal aynı hesabı kullanır ama ayrı servisler olarak çalışır.
-Bot işlemi veya notu yalnız onayından sonra yazar. Terminal defterin özetlerini
-okur; defter kayıtlarını değiştirmez. Piyasa verisi, kişisel işlem kayıtlarından
-ayrı tutulur. Mobil uygulama terminalin çalışmasına bağlı değildir.
+İşlem günlüğü, bot ve terminal aynı hesabı kullanır ama ayrı servisler olarak çalışır:
+bot ve TradingView webhook'u defter API'sindedir, bot işlemi veya notu yalnız onayından
+sonra yazar. Terminal girişi defter üzerinden devralır, defterin özetlerini ve alarmlarını
+okur; defter kayıtlarını değiştirmez, düzenlerini ve backtest verilerini kendi tarafında
+tutar. Backtest'ler ağ erişimi olmayan ayrı bir worker konteynerinde çalışır; strateji
+kodu sunucuda kalır. Piyasa verisi, kişisel işlem kayıtlarından ayrı tutulur. Mobil
+uygulama terminalin çalışmasına bağlı değildir.
 
 ## Geliştirici
 

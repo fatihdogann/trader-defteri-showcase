@@ -75,7 +75,8 @@ Screenshots show the products' interfaces with fictitious demo data; the interfa
 | Persistent data | PostgreSQL; user and trade records |
 | Mobile | Flutter, Dart; local SQLite and API synchronization |
 | Telegram bot | Telegram webhook on the journal API; TradingView alert webhooks; optional AI through the user's own OpenRouter account |
-| Terminal | Next.js, React, TypeScript; configurable cards, Backtest Lab and Portfolio Lab, server-side data bridges |
+| Terminal | Next.js, React, TypeScript; configurable cards, React Flow visual strategy editor, server-side data bridges; sign-in handoff from the journal |
+| Backtest worker | Separate isolated container with no network access, fed through a job queue and local datasets |
 | Market view | TradingView, price providers and news/report feeds |
 | Deployment | Docker, reverse proxy and HTTPS; separate application services |
 
@@ -90,14 +91,19 @@ flowchart LR
     TV[TradingView alerts] -->|Webhook| API
     API <--> Bot[Telegram chat]
     API -.->|User's own key| AI[OpenRouter]
-    Terminal[Defter Terminal / Next.js] -->|Read-only summary| API
+    Terminal[Defter Terminal / Next.js] -->|Sign-in handoff, read-only summary and alerts| API
     Terminal --> Market[Market prices and chart sources]
-    Terminal --> Reports[Alert, news and report sources]
+    Terminal --> Reports[News and report sources]
+    Terminal --> Queue[(Job queue and datasets)]
+    Queue --> Worker[Isolated backtest worker]
 ```
 
-The journal, bot and terminal share one account but run as separate services. The
-bot writes a trade or note only after you confirm it. The terminal reads journal
-summaries without modifying journal records, and market data is kept separate from
+The journal, bot and terminal share one account but run as separate services: the bot
+and the TradingView webhook live on the journal API, and the bot writes a trade or note
+only after you confirm it. The terminal signs you in through the journal, reads journal
+summaries and alerts without modifying journal records, and keeps its layouts and
+backtest data on its own side. Backtests run in a separate worker container that has no
+network access, so strategy code stays on the server. Market data is kept separate from
 personal trade records. The mobile journal does not depend on the terminal.
 
 ## Developer
