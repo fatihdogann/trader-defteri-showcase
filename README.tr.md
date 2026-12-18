@@ -33,7 +33,10 @@ piyasa ekranında toplar. İki ürün birlikte kullanılabilir; işlem günlüğ
 - **Piyasa takibi:** çoklu TradingView grafikleri, sembol izleme listeleri ve fiyat kaynakları.
 - **Alarm, haber ve raporlar:** kaynaklarıyla okunabilen içerikler ve ayrı paneller.
 - **Defter özeti:** işlem performansı, açık pozisyon ve disiplin bilgilerini salt okunur gösterme.
+- **Backtest Lab:** Pine tabanlı stratejileri geçmiş mumlarda komisyon ve kayma ayarlarıyla test etme, al-tut ile karşılaştırma; aylık getiri, işlemler ve walk-forward sonuçlarını inceleme. Araştırma sunucuda çalışır, strateji kodu dış servise gönderilmez.
 - **Mobil web düzeni:** küçük ekranda grafik, liste ve içerik panellerine sekmelerle erişim.
+
+![Defter Terminal Backtest Lab: strateji sonucu, al-tut ile karşılaştırmalı öz sermaye eğrisi ve dönem metrikleri](assets/backtest-lab.webp)
 
 <details>
 <summary>Trader Defteri mobil görünümü</summary>

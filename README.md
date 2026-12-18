@@ -33,7 +33,10 @@ customizable market workspace. The journal works independently of the terminal.
 - **Market monitoring:** multiple TradingView charts, symbol watchlists and price sources.
 - **Alerts, news and reports:** separate panels with source links.
 - **Journal summary:** read-only performance, open positions and discipline information.
+- **Backtest Lab:** test Pine-based strategies on historical bars with commission and slippage settings, compare against buy-and-hold, and review monthly returns, trades and walk-forward results; research runs on the server, and strategy code is not sent to an external service.
 - **Mobile web layout:** tab-based access to charts, watchlists and content panels.
+
+![Defter Terminal Backtest Lab: strategy result, equity curve compared with buy-and-hold, and period metrics (Turkish interface)](assets/backtest-lab.webp)
 
 <details>
 <summary>Trader Defteri mobile view</summary>
